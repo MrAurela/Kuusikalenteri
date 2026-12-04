@@ -1,16 +1,16 @@
 
 import { PUZZLES, CURRENT_DATE } from "./config/config.js";
 
-function OpenPuzzle(id) {
-    window.location.href = "./puzzle.html?day="+id;
+function OpenPuzzle(year, day) {
+    window.location.href = "./puzzle.html?year="+year+"&day="+day;
 }
 
-function BoxOnClick(id) {
-    if (id === state.substring(1)) {
-        OpenPuzzle(id);
+function BoxOnClick(year, day) {
+    if (day === state.substring(1)) {
+        OpenPuzzle(year, day);
     } else {
-        const note = BoxHasNote(id);
-        SetStateById(id, note);
+        const note = BoxHasNote(year, day);
+        SetStateById(day, note);
     }
 }
 
@@ -49,12 +49,12 @@ function SetStateById(id, note=true) {
     }
 }
 
-function BoxHasNote(id) {
+function BoxHasNote(year, day) {
     /* Has note: if the puzzle is active (unlocked but unsolved)
      * Empty: if the puzzle is inactive (solved or not yet unlocked)
      * TODO: handling for solved puzzles
     */
-    const boxDate = new Date(2025, 11, id, 6, 0, 0);
+    const boxDate = new Date(year, 11, day, 6, 0, 0);
     return boxDate <= CURRENT_DATE;
 }
 
@@ -63,9 +63,12 @@ var state = "";
 const imageCache = {};
 SetStateById(0);
 
+var year = CURRENT_DATE.getFullYear();
+// TODO: Implement year selection
+
 // Set onClick handling to each box
 for (let i=1; i<=24; i++) {
     let buttonId = "button" + i.toString();
-    document.getElementById(buttonId).onclick = function() { BoxOnClick(i.toString()); }
+    document.getElementById(buttonId).onclick = function() { BoxOnClick(year, i.toString()); }
 }
 
