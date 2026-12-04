@@ -1,7 +1,7 @@
 import { PUZZLES, CURRENT_DATE } from "./config/config.js";
 
-function ShowPuzzle(day) {
-    const puzzleId = PUZZLES[day];
+function ShowPuzzle(year, day) {
+    const puzzleId = PUZZLES[year][day];
 
     if (puzzleId != "") {
         const url = `https://lh3.googleusercontent.com/d/${puzzleId}=w1000?cachebust=${Date.now()}}`;
@@ -12,13 +12,13 @@ function ShowPuzzle(day) {
     }
 }
 
-function OpenPuzzle(id) {
-    window.location.href = "./puzzle.html?day="+id;
+function OpenPuzzle(year, day) {
+    window.location.href = "./puzzle.html?year="+year+"&day="+day;
 }
 
 function previousPuzzle() {
     if (Number(day)-1 > 0) {
-        OpenPuzzle(Number(day)-1);
+        OpenPuzzle(Number(year), Number(day)-1);
     } else {
         returnFrontPage();
     }
@@ -26,7 +26,7 @@ function previousPuzzle() {
 
 function nextPuzzle() {
     if (Number(day)+1 <=24) {
-        OpenPuzzle(Number(day)+1);
+        OpenPuzzle(Number(year), Number(day)+1);
     } else {
         returnFrontPage();
     }
@@ -49,18 +49,19 @@ document.getElementById("solved").onclick = function() {setSolved();}
 const paramsString = window.location.search;
 const searchParams = new URLSearchParams(paramsString);
 const day = searchParams.get("day");
+const year = searchParams.get("year");
 
 // Display date:
-const date = day.padStart(2, '0') + ".12.2025";
+const date = day.padStart(2, '0') + ".12." + year;
 document.title = "Kuusikalenteri - " + date;
 document.getElementById("date-title").innerText = date;
 
 // Check if the puzzle is unlocked:
-const puzzleDate = new Date(2025, 11, day, 6, 0, 0);
+const puzzleDate = new Date(year, 11, day, 6, 0, 0);
 if (puzzleDate <= CURRENT_DATE) {
     document.getElementById("puzzle-image").classList.remove("invisible");
-    // Display puzzle content:s
-    if (!ShowPuzzle(day)) {
+    // Display puzzle content:
+    if (!ShowPuzzle(year, day)) {
         document.getElementById("note").innerText = "Voihan Tonttu! Joku on tainnut unohtaa täyttää tämän luukun.\n\nPalaa myöhemmin tarkistamaan uudestaan."
         document.getElementById("puzzle-image").classList.add("invisible");
     }
